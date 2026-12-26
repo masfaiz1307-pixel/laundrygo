@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rumah Laundry — Customer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2327845A'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-size='28' font-weight='bold'%3ERL%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/customer.css">
+</head>
+
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <button type="button" class="brand" id="brandBtn">
+        <span class="brand-mark">RL</span>
+        <span>Rumah Laundry</span>
+      </button>
+
+      <nav class="top-nav hidden" id="topNav" aria-label="Primary navigation">
+        <button type="button" data-nav="home">Home</button>
+        <button type="button" data-nav="services">Services</button>
+        <button type="button" data-nav="order">Order</button>
+        <button type="button" data-nav="track">Track</button>
+        <button type="button" data-nav="profile">Profile</button>
+      </nav>
+
+      <div class="header-actions" id="headerActions"></div>
+    </div>
+  </header>
+
+  <main class="page-main" id="appView" aria-live="polite"></main>
+
+  <nav class="bottom-nav hidden" id="bottomNav" aria-label="Mobile navigation">
+    <button type="button" data-nav="home"><span class="nav-ico">&#8962;</span>Home</button>
+    <button type="button" data-nav="services"><span class="nav-ico">&#9776;</span>Services</button>
+    <button type="button" data-nav="order"><span class="nav-ico">&#43;</span>Order</button>
+    <button type="button" data-nav="track"><span class="nav-ico">&#9201;</span>Track</button>
+    <button type="button" data-nav="profile"><span class="nav-ico">&#9786;</span>Profile</button>
+  </nav>
+
+  <script type="module" src="/js/customer.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>LaundryGo</title>
+    <style>
+        :root {
+            --blue: #0788f9;
+            --blue2: #0878dc;
+            --mint: #dff3e7;
+            --mint2: #c9ead7;
+            --green: #245e4d;
+            --ink: #173d35;
+            --muted: #74847e;
+            --bg: #f3f8f4;
+            --line: #e4ece6;
+            --purple: #eee8ff;
+            --white: #fff;
+            --shadow: 0 12px 36px #173d3512
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #e9efeb;
+            color: var(--ink);
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif
+        }
+
+        .stage {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px
+        }
+
+        .phone {
+            width: 390px;
+            min-height: 820px;
+            height: min(850px, calc(100vh - 32px));
+            background: var(--bg);
+            border: 8px solid #183b34;
+            border-radius: 38px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 24px 80px #152d2730;
+            display: flex;
+            flex-direction: column
+        }
+
+        .status {
+            height: 25px;
+            flex: none;
+            padding: 5px 17px 0;
+            font-size: 10px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            color: #183b34
+        }
+
+        .top {
+            height: 49px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            flex: none
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 800
+        }
+
+        .logo {
+            width: 27px;
+            height: 27px;
+            border-radius: 8px;
+            background: var(--blue);
+            color: white;
+            display: grid;
+            place-items: center;
+            font-size: 14px
+        }
+
+        .top-action {
+            border: 0;
+            background: var(--mint);
+            color: var(--green);
+            border-radius: 8px;
+            padding: 7px 10px;
+            font-size: 11px;
+            cursor: pointer
+        }
+
+        .main {
+            flex: 1;
+            overflow: auto;
+            padding: 5px 16px 80px;
+            scrollbar-width: none
+        }
+
+        .main::-webkit-scrollbar {
+            display: none
+        }
+
+        .bottom {
+            height: 54px;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #fff;
+            border-top: 1px solid var(--line);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 3px 5px 5px
+        }
+
+        .nav {
+            border: 0;
+            background: none;
+            color: #7a8982;
+            font-size: 9px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            align-items: center;
+            cursor: pointer;
+            min-width: 55px
+        }
+
+        .nav b {
+            font-size: 17px;
+            font-weight: 500
+        }
+
+        .nav.active {
+            color: var(--blue);
+            font-weight: 800
+        }
+
+        .nav.active b {
+            background: #e7f3ff;
+            border-radius: 8px;
+            padding: 2px 9px
+        }
+
+        .hidden {
+            display: none !important
+        }
+
+        .hero {
+            background: var(--blue);
+            color: white;
+            border-radius: 14px;
+            padding: 14px 13px;
+            margin: 7px 0 16px;
+            min-height: 82px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .hero h2 {
+            font-size: 16px;
+            line-height: 1.25;
+            margin: 3px 0 4px
+        }
+
+        .hero p {
+            font-size: 10px;
+            margin: 0;
+            opacity: .9
+        }
+
+        .eyebrow {
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: .7px;
+            opacity: .85
+        }
+
+        .hero-icon {
+            font-size: 27px
+        }
+
+        .heading {
+            font-size: 19px;
+            font-weight: 800;
+            margin: 9px 0 3px
+        }
+
+        .sub {
+            font-size: 10px;
+            color: var(--muted);
+            margin: 0 0 13px
+        }
+
+        .section {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .7px;
+            color: #547168;
+            margin: 15px 0 8px
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #e9efea;
+            border-radius: 12px;
+            padding: 11px;
+            margin: 8px 0;
+            box-shadow: 0 2px 8px #173d3506
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px
+        }
+
+        .service {
+            border: 1px solid var(--line);
+            background: white;
+            border-radius: 11px;
+            padding: 11px;
+            text-align: left;
+            cursor: pointer;
+            color: var(--ink)
+        }
+
+        .service.selected {
+            background: #e0f4e7;
+            border: 1.5px solid #82c69c
+        }
+
+        .service .symbol {
+            font-size: 18px
+        }
+
+        .service strong {
+            display: block;
+            font-size: 11px;
+            margin: 5px 0 2px
+        }
+
+        .service small {
+            font-size: 9px;
+            color: var(--muted)
+        }
+
+        label {
+            display: block;
+            font-size: 10px;
+            font-weight: 700;
+            color: #456258;
+            margin: 10px 0 5px
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            border: 1px solid #dce6de;
+            border-radius: 9px;
+            padding: 11px 10px;
+            background: #fff;
+            color: var(--ink);
+            font: 12px inherit;
+            font-size: 12px;
+            outline: none
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px #0788f91a
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 65px
+        }
+
+        .btn {
+            border: 0;
+            border-radius: 10px;
+            background: var(--blue);
+            color: white;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 12px 14px;
+            width: 100%;
+            cursor: pointer;
+            box-shadow: 0 4px 10px #0788f925
+        }
+
+        .btn:hover {
+            background: var(--blue2)
+        }
+
+        .btn:disabled {
+            opacity: .45;
+            cursor: not-allowed
+        }
+
+        .btn.secondary {
+            background: var(--mint);
+            color: var(--green);
+            box-shadow: none
+        }
+
+        .btn.danger {
+            background: #fff0ef;
+            color: #bf5048;
+            box-shadow: none
+        }
+
+        .btn.small {
+            width: auto;
+            padding: 8px 12px;
+            font-size: 10px
+        }
+
+        .link {
+            border: 0;
+            background: none;
+            color: var(--blue);
+            font-size: 10px;
+            cursor: pointer;
+            text-decoration: underline
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px
+        }
+
+        .row>* {
+            min-width: 0
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 10px
+        }
+
+        .address {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px;
+            border-radius: 10px;
+            background: #fff;
+            margin: 7px 0;
+            border: 1px solid var(--line);
+            cursor: pointer
+        }
+
+        .address .ico {
+            background: #e8f5ed;
+            border-radius: 8px;
+            padding: 8px
+        }
+
+        .address strong {
+            font-size: 10px;
+            display: block
+        }
+
+        .address small {
+            font-size: 9px;
+            color: var(--muted)
+        }
+
+        .price {
+            background: var(--purple);
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 10px;
+            display: flex;
+            justify-content: space-between;
+            margin: 12px 0
+        }
+
+        .orderline {
+            display: flex;
+            gap: 9px;
+            align-items: flex-start;
+            font-size: 10px;
+            margin: 10px 0
+        }
+
+        .dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 6px;
+            background: var(--mint);
+            color: var(--green);
+            display: grid;
+            place-items: center;
+            flex: none
+        }
+
+        .orderline strong {
+            display: block;
+            font-size: 10px
+        }
+
+        .orderline small {
+            font-size: 9px;
+            color: var(--muted)
+        }
+
+        .tag {
+            font-size: 9px;
+            padding: 5px 7px;
+            border-radius: 7px;
+            background: #e1f4e8;
+            color: #276149;
+            font-weight: 800
+        }
+
+        .tag.wait {
+            background: #fff1d9;
+            color: #95610b
+        }
+
+        .profilehero {
+            background: var(--blue);
+            color: white;
+            border-radius: 13px;
+            padding: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .profilehero strong {
+            font-size: 14px
+        }
+
+        .profilehero small {
+            display: block;
+            font-size: 10px;
+            opacity: .85;
+            margin-top: 4px
+        }
+
+        .menuitem {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 10px;
+            border-bottom: 1px solid #eef2ee;
+            font-size: 11px;
+            cursor: pointer
+        }
+
+        .menuitem:last-child {
+            border: 0
+        }
+
+        .menuitem span:first-child {
+            display: flex;
+            gap: 9px;
+            align-items: center
+        }
+
+        .menuicon {
+            width: 24px;
+            height: 24px;
+            border-radius: 7px;
+            background: #e4f4e9;
+            display: grid;
+            place-items: center
+        }
+
+        .back {
+            border: 0;
+            background: none;
+            color: var(--blue);
+            font-weight: 800;
+            cursor: pointer;
+            font-size: 12px;
+            padding: 7px 0
+        }
+
+        .admin-note {
+            font-size: 9px;
+            color: var(--muted);
+            text-align: center;
+            margin-top: 10px
+        }
+
+        .toast {
+            position: absolute;
+            top: 45px;
+            left: 18px;
+            right: 18px;
+            background: #173d35;
+            color: white;
+            padding: 11px;
+            border-radius: 10px;
+            font-size: 11px;
+            z-index: 10;
+            box-shadow: var(--shadow);
+            animation: fade 3s forwards
+        }
+
+        @keyframes fade {
+
+            0%,
+            75% {
+                opacity: 1
+            }
+
+            100% {
+                opacity: 0;
+                pointer-events: none
+            }
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px 10px;
+            color: var(--muted);
+            font-size: 11px
+        }
+
+        .empty b {
+            font-size: 28px;
+            display: block;
+            margin-bottom: 8px
+        }
+
+        .auth {
+            padding-top: 6px
+        }
+
+        .auth .hero {
+            margin-bottom: 14px
+        }
+
+        .auth .heading {
+            font-size: 18px
+        }
+
+        .auth .btn {
+            margin-top: 14px
+        }
+
+        .tiny {
+            text-align: center;
+            font-size: 9px;
+            color: var(--muted);
+            margin: 10px 0
+        }
+
+        .step {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin: 11px 0
+        }
+
+        .step .dot {
+            width: 21px;
+            height: 21px
+        }
+
+        .step.done .dot {
+            background: #d5f0df
+        }
+
+        .step strong {
+            font-size: 10px
+        }
+
+        .step small {
+            display: block;
+            color: var(--muted);
+            font-size: 9px;
+            margin-top: 2px
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--line);
+            margin: 12px 0
+        }
+
+        @media(max-width:480px) {
+            .stage {
+                padding: 0;
+                background: var(--bg)
+            }
+
+            .phone {
+                width: 100%;
+                height: 100dvh;
+                min-height: 620px;
+                border: 0;
+                border-radius: 0;
+                box-shadow: none
+            }
+
+            .status {
+                padding-top: 7px
+            }
+
+            .main {
+                padding-left: 18px;
+                padding-right: 18px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="stage">
+        <div class="phone">
+            <div class="status"><span>9:41</span><span>● ▮▮▮ ◒</span></div>
+            <div class="top">
+                <div class="brand"><span class="logo">▣</span> LaundryGo</div><button class="top-action" id="topAction"
+                    onclick="topAction()">Bantuan</button>
+            </div>
+            <main class="main" id="view"></main>
+            <nav class="bottom hidden" id="bottom"><button class="nav" data-tab="home"
+                    onclick="go('home')"><b>⌂</b>Home</button><button class="nav" data-tab="order"
+                    onclick="go('order')"><b>▣</b>Order</button><button class="nav" data-tab="track"
+                    onclick="go('track')"><b>◷</b>Track</button><button class="nav" data-tab="profile"
+                    onclick="go('profile')"><b>♙</b>Profil</button></nav>
+        </div>
+    </div>
+    <script>
+        const $ = s => document.querySelector(s); let user = JSON.parse(localStorage.getItem('lg_user') || 'null'); let orders = JSON.parse(localStorage.getItem('lg_orders') || '[]'); let addresses = JSON.parse(localStorage.getItem('lg_addresses') || '[]'); let selectedService = 'Kiloan', weight = 3, screen = 'login', returnScreen = 'profile';
+        const save = () => { localStorage.setItem('lg_user', JSON.stringify(user)); localStorage.setItem('lg_orders', JSON.stringify(orders)); localStorage.setItem('lg_addresses', JSON.stringify(addresses)) }; const money = n => 'Rp' + Number(n).toLocaleString('id-ID'); const id = () => '#LG-' + String(Date.now()).slice(-5); function toast(t) { let e = document.createElement('div'); e.className = 'toast'; e.textContent = t; $('.phone').append(e); setTimeout(() => e.remove(), 3000) } function setView(html) { $('#view').innerHTML = html; $('#view').scrollTop = 0; $('#bottom').classList.toggle('hidden', !user || user.role === 'admin' || ['login', 'register', 'adminLogin'].includes(screen)); $('#topAction').textContent = user ? 'Keluar' : 'Bantuan'; document.querySelectorAll('.nav').forEach(n => n.classList.toggle('active', n.dataset.tab === screen)) } function topAction() { if (user) { user = null; save(); screen = 'login'; render(); toast('Kamu sudah keluar.') } else toast('Butuh bantuan? Hubungi LaundryGo melalui menu Profil setelah masuk.') } function go(s) { screen = s; render() }
+        function render() { if (screen === 'login') return login(); if (screen === 'register') return register(); if (screen === 'adminLogin') return adminLogin(); if (screen === 'home') return home(); if (screen === 'order') return order(); if (screen === 'track') return track(); if (screen === 'profile') return profile(); if (screen === 'address') return addressPage(); if (screen === 'personal') return personal(); if (screen === 'security') return security(); if (screen === 'help') return help(); if (screen === 'adminQueue') return adminQueue(); if (screen === 'adminReview') return adminReview(); }
+        function login() { setView(`<div class="auth"><div class="hero"><div><div class="eyebrow">CUCI JADI PRAKTIS</div><h2>Laundry beres,<br>hari lebih ringan</h2><p>Masuk untuk pesan dan lacak laundry.</p></div><div class="hero-icon">▣</div></div><h2 class="heading">Masuk</h2><p class="sub">Masuk untuk pesan dan lacak laundry.</p><form onsubmit="customerLogin(event)"><label>Email</label><input id="email" type="email" placeholder="nama@gmail.com" required><label>Kata sandi</label><input id="password" type="password" placeholder="Masukkan kata sandi" required><div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="link" onclick="toast('Gunakan email dan kata sandi yang terdaftar.')">Lupa kata sandi?</button></div><button class="btn">Masuk →</button></form><p class="tiny">Belum punya akun? <button class="link" onclick="go('register')">Daftar sekarang</button></p><div class="divider"></div><button class="btn secondary" onclick="go('adminLogin')">Masuk sebagai admin</button></div>`) }
+        function register() { setView(`<div class="auth"><div class="hero"><div><div class="eyebrow">MULAI DARI PRAKTIS</div><h2>Baju bersih,<br>waktu lebih luang.</h2></div><div class="hero-icon">✧</div></div><button class="back" onclick="go('login')">← Kembali</button><h2 class="heading">Buat akun</h2><p class="sub">Daftar untuk mulai pesan laundry.</p><form onsubmit="createAccount(event)"><label>Nama lengkap</label><input id="regName" placeholder="Contoh: Sopo Jarwo" required><label>Email</label><input id="regEmail" type="email" placeholder="nama@gmail.com" required><label>Kata sandi</label><input id="regPass" type="password" minlength="6" placeholder="Minimal 6 karakter" required><label>Ulangi kata sandi</label><input id="regPass2" type="password" minlength="6" placeholder="Ulangi kata sandi" required><button class="btn">Daftar →</button></form><p class="tiny">Sudah punya akun? <button class="link" onclick="go('login')">Masuk</button></p></div>`) }
+        function customerLogin(e) { e.preventDefault(); let email = $('#email').value.trim().toLowerCase(), pass = $('#password').value; let users = JSON.parse(localStorage.getItem('lg_accounts') || '[]'); let found = users.find(x => x.email === email && x.password === pass); if (!found) { toast('Email atau kata sandi belum terdaftar. Silakan daftar.'); return } user = { ...found, role: 'customer' }; save(); screen = 'home'; render(); toast('Selamat datang, ' + user.name + '!') }
+        function createAccount(e) { e.preventDefault(); let name = $('#regName').value.trim(), email = $('#regEmail').value.trim().toLowerCase(), p = $('#regPass').value, p2 = $('#regPass2').value; if (p !== p2) { toast('Konfirmasi kata sandi tidak sama.'); return } let a = JSON.parse(localStorage.getItem('lg_accounts') || '[]'); if (a.some(x => x.email === email)) { toast('Email sudah terdaftar.'); return } let acc = { name, email, password: p }; a.push(acc); localStorage.setItem('lg_accounts', JSON.stringify(a)); user = { ...acc, role: 'customer' }; save(); screen = 'home'; render(); toast('Akun berhasil dibuat!') }
+        function adminLogin() { setView(`<div class="auth"><div class="hero"><div><div class="eyebrow">PORTAL STAF</div><h2>Operasional LaundryGo</h2><p>Kelola antrean dan persetujuan pesanan.</p></div><div class="hero-icon">▣</div></div><button class="back" onclick="go('login')">← Kembali</button><h2 class="heading">Masuk admin</h2><p class="sub">Gunakan akun admin untuk meninjau pesanan.</p><form onsubmit="doAdminLogin(event)"><label>Email admin</label><input id="adminEmail" type="email" placeholder="admin@laundrygo.example" required><label>Kata sandi</label><input id="adminPass" type="password" placeholder="Kata sandi admin" required><button class="btn">Masuk sebagai admin →</button></form><p class="admin-note">Demo lokal: admin@laundrygo.example / Admin123!</p><div class="card muted">Akun admin dipisahkan dari akun customer pada tampilan demo ini. Untuk produksi, wajib gunakan Firebase Authentication dan aturan akses server.</div></div>`) } function doAdminLogin(e) { e.preventDefault(); if ($('#adminEmail').value.trim().toLowerCase() === 'admin@laundrygo.example' && $('#adminPass').value === 'Admin123!') { user = { name: 'Admin LaundryGo', email: 'admin@laundrygo.example', role: 'admin' }; save(); screen = 'adminQueue'; render(); toast('Login admin berhasil.') } else toast('Akun admin tidak valid.') }
+        function home() { if (!user || user.role !== 'customer') { screen = 'login'; return render() } setView(`<div class="row"><div><h2 class="heading">Halo, ${esc(user.name.split(' ')[0])}!</h2><p class="sub">Mau dicuci apa hari ini?</p></div><span class="tag">● Online</span></div><div class="hero"><div><div class="eyebrow">ANTAR JEMPUT</div><h2>Baju kotor?<br>Kami jemput.</h2><p>Praktis, bersih, tepat waktu.</p><button class="btn small" style="background:white;color:var(--blue);margin-top:10px" onclick="go('order')">Pesan sekarang →</button></div><div class="hero-icon">🧺</div></div><div class="section">PILIH LAYANAN</div><div class="service-grid"><button class="service" onclick="selectedService='Kiloan';go('order')"><span class="symbol">🧺</span><strong>Kiloan</strong><small>Mulai Rp8.000/kg</small></button><button class="service" onclick="selectedService='Satuan';go('order')"><span class="symbol">👕</span><strong>Satuan</strong><small>Mulai Rp5.000/pcs</small></button></div><div class="section">PESANAN AKTIF</div>${orders.filter(o => o.email === user.email && o.status !== 'Selesai' && o.status !== 'Ditolak').slice(-2).reverse().map(orderCard).join('') || '<div class="card empty">Belum ada pesanan aktif.<br><button class="link" onclick="go(\'order\')">Buat pesanan pertama</button></div>'}`) }
+        function order() { if (!user || user.role !== 'customer') return go('login'); let addr = addresses.filter(a => a.email === user.email); let price = selectedService === 'Kiloan' ? 8000 * weight : 5000 * weight; setView(`<h2 class="heading">Buat pesanan</h2><p class="sub">Atur layanan dan waktu jemput.</p><div class="section">01 / LAYANAN</div><div class="service-grid"><button class="service ${selectedService === 'Kiloan' ? 'selected' : ''}" onclick="selectedService='Kiloan';render()"><span class="symbol">🧺</span><strong>Kiloan</strong><small>Rp8.000 / kg</small></button><button class="service ${selectedService === 'Satuan' ? 'selected' : ''}" onclick="selectedService='Satuan';render()"><span class="symbol">👕</span><strong>Satuan</strong><small>Rp5.000 / pcs</small></button></div><label>Perkiraan berat / jumlah</label><div class="row"><button class="btn secondary small" onclick="weight=Math.max(1,weight-1);render()">−</button><strong>${weight} ${selectedService === 'Kiloan' ? 'kg' : 'pcs'}</strong><button class="btn secondary small" onclick="weight=Math.min(30,weight+1);render()">+</button></div><div class="section">02 / PENJEMPUTAN</div>${addr.map(a => `<div class="address"><span class="ico">⌂</span><div style="flex:1"><strong>${esc(a.label)}</strong><small>${esc(a.detail)}</small></div><span>✓</span></div>`).join('') || '<div class="card muted">Belum ada alamat tersimpan.</div>'}<button class="btn secondary" onclick="returnScreen='order';go('address')">＋ Tambah alamat jemput</button><label>Waktu jemput</label><select id="pickup"><option>Hari ini, 14.00–16.00</option><option>Hari ini, 16.00–18.00</option><option>Besok, 09.00–11.00</option><option>Besok, 13.00–15.00</option></select><label>Catatan (opsional)</label><textarea id="notes" placeholder="Contoh: pakaian dipisah"></textarea><div class="price"><span>Estimasi total</span><strong>${money(price + 3000)}</strong></div><button class="btn" onclick="placeOrder()">Konfirmasi pesanan →</button>`) }
+        function placeOrder() { let a = addresses.find(a => a.email === user.email); if (!a) { toast('Tambahkan alamat jemput terlebih dahulu.'); return } let o = { id: id(), email: user.email, name: user.name, service: selectedService, qty: weight, unit: selectedService === 'Kiloan' ? 'kg' : 'pcs', address: a.detail, pickup: $('#pickup').value, notes: $('#notes').value, total: (selectedService === 'Kiloan' ? 8000 : 5000) * weight + 3000, status: 'Menunggu persetujuan', date: new Date().toLocaleString('id-ID') }; orders.push(o); save(); screen = 'track'; render(); toast('Pesanan berhasil dikirim ke admin!') }
+        function orderCard(o) { return `<div class="card"><div class="row"><strong style="font-size:11px">${o.id}</strong><span class="tag ${o.status === 'Menunggu persetujuan' ? 'wait' : ''}">${esc(o.status)}</span></div><p class="muted">${esc(o.service)} · ${o.qty} ${o.unit} · ${money(o.total)}</p><button class="link" onclick="go('track')">Lihat detail →</button></div>` }
+        function track() { if (!user || user.role !== 'customer') return go('login'); let mine = orders.filter(o => o.email === user.email).slice().reverse(); setView(`<h2 class="heading">Lacak pesanan</h2><p class="sub">Pantau proses laundry dari sini.</p>${mine.map(o => `<div class="hero" style="min-height:82px"><div><div class="eyebrow">PESANAN AKTIF</div><h2>${o.id}</h2><p>${esc(o.service)} · ${o.qty} ${o.unit}</p></div><span class="tag" style="background:#fff;color:#176044">${esc(o.status)}</span></div><div class="card"><div class="section" style="margin-top:0">PROGRES PESANAN</div>${['Pesanan diterima', 'Sudah dijemput', 'Sedang dicuci', 'Siap diantar'].map((s, i) => `<div class="orderline"><span class="dot">${o.status === 'Disetujui' && i === 0 ? '✓' : i === 0 ? '✓' : '·'}</span><div><strong>${s}</strong><small>${i === 0 ? (o.status === 'Menunggu persetujuan' ? 'Menunggu persetujuan admin' : o.status === 'Disetujui' ? 'Pesanan disetujui admin' : 'Pesanan telah diterima') : 'Menunggu proses'}</small></div></div>`).join('')}<div class="divider"></div><div class="row"><span class="muted">Alamat jemput</span><strong style="font-size:10px">${esc(o.address)}</strong></div><div class="row" style="margin-top:8px"><span class="muted">Total estimasi</span><strong style="font-size:11px">${money(o.total)}</strong></div></div>`).join('') || '<div class="empty"><b>◷</b>Belum ada pesanan.<button class="btn" onclick="go(\'order\')">Buat pesanan</button></div>'}`) }
+        function profile() { if (!user || user.role !== 'customer') return go('login'); setView(`<h2 class="heading">Profil</h2><p class="sub">Kelola akun dan preferensi.</p><div class="profilehero"><div><div class="eyebrow">AKUN LAUNDRYGO</div><strong>${esc(user.name)}</strong><small>${esc(user.email)}</small></div><span>✎</span></div><div class="section">PENGATURAN AKUN</div><div class="card" style="padding:0"><div class="menuitem" onclick="go('personal')"><span><i class="menuicon">♙</i>Informasi pribadi</span><span>›</span></div><div class="menuitem" onclick="returnScreen='profile';go('address')"><span><i class="menuicon">⌂</i>Alamat tersimpan</span><span>›</span></div><div class="menuitem" onclick="go('security')"><span><i class="menuicon">▣</i>Keamanan</span><span>›</span></div></div><div class="section">BANTUAN</div><div class="card" style="padding:0"><div class="menuitem" onclick="go('help')"><span><i class="menuicon">☏</i>Pusat bantuan</span><span>›</span></div><div class="menuitem" onclick="go('help')"><span><i class="menuicon">⚑</i>Laporkan masalah pesanan</span><span>›</span></div></div><button class="btn danger" style="margin-top:12px" onclick="topAction()">Keluar dari akun</button><button class="link" style="display:block;margin:12px auto" onclick="go('adminLogin')">Masuk portal admin</button>`) }
+        function addressPage() { setView(`<button class="back" onclick="go(returnScreen)">← Kembali</button><h2 class="heading">Alamat tersimpan</h2><p class="sub">Pilih dan simpan alamat penjemputan.</p>${addresses.filter(a => a.email === user.email).map(a => `<div class="address"><span class="ico">⌂</span><div style="flex:1"><strong>${esc(a.label)}</strong><small>${esc(a.detail)}</small></div><button class="link" onclick="deleteAddress(${addresses.indexOf(a)})">Hapus</button></div>`).join('')}<form onsubmit="addAddress(event)"><label>Label alamat</label><input id="addrLabel" placeholder="Rumah / Kos / Kantor" required><label>Alamat lengkap</label><textarea id="addrDetail" placeholder="Nama jalan, nomor rumah, kecamatan..." required></textarea><label>Nomor telepon</label><input id="addrPhone" placeholder="08xxxxxxxxxx" required><button class="btn">Simpan alamat →</button></form>`) } function addAddress(e) { e.preventDefault(); addresses.push({ email: user.email, label: $('#addrLabel').value, detail: $('#addrDetail').value, phone: $('#addrPhone').value }); save(); go(returnScreen); toast('Alamat berhasil disimpan.') } function deleteAddress(i) { addresses.splice(i, 1); save(); render(); toast('Alamat dihapus.') }
+        function personal() { setView(`<button class="back" onclick="go('profile')">← Kembali</button><h2 class="heading">Informasi pribadi</h2><p class="sub">Perbarui nama dan kontak.</p><form onsubmit="savePersonal(event)"><label>Nama lengkap</label><input id="pName" value="${esc(user.name)}" required><label>Email</label><input value="${esc(user.email)}" disabled><label>Nomor HP</label><input id="pPhone" value="${esc(user.phone || '')}" placeholder="Masukkan nomor HP"><button class="btn">Simpan perubahan →</button></form>`) } function savePersonal(e) { e.preventDefault(); user.name = $('#pName').value; user.phone = $('#pPhone').value; let a = JSON.parse(localStorage.getItem('lg_accounts') || '[]'); let i = a.findIndex(x => x.email === user.email); if (i >= 0) { a[i].name = user.name; a[i].phone = user.phone; localStorage.setItem('lg_accounts', JSON.stringify(a)) } save(); go('profile'); toast('Informasi berhasil disimpan.') }
+        function security() { setView(`<button class="back" onclick="go('profile')">← Kembali</button><h2 class="heading">Keamanan</h2><p class="sub">Pengaturan keamanan akun.</p><div class="card"><div class="menuitem"><span>▣ Ubah password</span><span>›</span></div><div class="menuitem"><span>✓ Verifikasi email</span><span class="tag">Demo</span></div><div class="menuitem"><span>✓ Nomor HP</span><span>›</span></div></div><div class="card muted">Demo HTML menyimpan data pada browser ini. Jangan gunakan kata sandi asli.</div>`) } function help() { setView(`<button class="back" onclick="go('profile')">← Kembali</button><h2 class="heading">Butuh Bantuan?</h2><p class="sub">Kami siap membantu kamu.</p><div class="card"><div style="font-size:30px;text-align:center">🎧</div><h3 style="text-align:center;font-size:14px">Customer Service</h3><p class="muted" style="text-align:center">Hubungi tim LaundryGo untuk bantuan pesanan.</p><button class="btn secondary" onclick="toast('Fitur chat akan tersedia saat layanan terhubung.')">Live Chat</button></div><div class="card"><strong style="font-size:11px">Pertanyaan umum</strong><p class="muted">• Bagaimana cara memesan laundry?</p><p class="muted">• Bagaimana melacak pesanan?</p><p class="muted">• Bagaimana mengubah alamat jemput?</p></div>`) }
+        function adminQueue() { if (!user || user.role !== 'admin') return go('login'); let pending = orders.filter(o => o.status === 'Menunggu persetujuan'); setView(`<div class="hero"><div><div class="eyebrow">PANEL ADMIN</div><h2>Antrean pesanan</h2><p>Tinjau pesanan masuk sebelum diproses.</p></div><div class="hero-icon">▤</div></div><div class="section">PERLU PERSETUJUAN</div><div class="hero" style="min-height:75px"><div><div class="eyebrow">PESANAN BARU</div><h2>${pending.length}</h2><p>Menunggu persetujuan admin</p></div></div>${pending.map(o => `<div class="card"><div class="row"><strong style="font-size:11px">${o.id}</strong><span class="tag wait">Menunggu</span></div><p style="font-size:10px;margin:7px 0 2px">${esc(o.name)} · ${esc(o.service)} · ${o.qty} ${o.unit}</p><p class="muted">${esc(o.address)}</p><button class="btn" onclick="review('${o.id}')">Tinjau pesanan →</button></div>`).join('') || '<div class="empty"><b>✓</b>Tidak ada pesanan yang menunggu persetujuan.</div>'}<div class="section">RIWAYAT PESANAN</div>${orders.filter(o => o.status !== 'Menunggu persetujuan').slice().reverse().map(o => `<div class="card"><div class="row"><strong style="font-size:11px">${o.id}</strong><span class="tag">${esc(o.status)}</span></div><p class="muted">${esc(o.name)} · ${esc(o.service)} · ${money(o.total)}</p></div>`).join('') || '<p class="muted">Belum ada riwayat.</p>'}`) }
+        function review(oid) { let o = orders.find(x => x.id === oid); if (!o) return go('adminQueue'); screen = 'adminReview'; setView(`<button class="back" onclick="go('adminQueue')">← Antrean pesanan</button><h2 class="heading">Tinjau pesanan</h2><p class="sub">Tinjau layanan dan jadwal jemput sebelum menyetujui.</p><div class="card"><div class="row"><strong style="font-size:12px">${o.id}</strong><span class="tag wait">Menunggu</span></div><div class="divider"></div><div class="row"><span class="muted">Pelanggan</span><strong style="font-size:11px">${esc(o.name)}</strong></div><div class="row" style="margin-top:9px"><span class="muted">Layanan</span><strong style="font-size:11px">${esc(o.service)} · ${o.qty} ${o.unit}</strong></div><div class="row" style="margin-top:9px"><span class="muted">Alamat jemput</span><strong style="font-size:10px;text-align:right;max-width:180px">${esc(o.address)}</strong></div><div class="row" style="margin-top:9px"><span class="muted">Waktu jemput</span><strong style="font-size:10px">${esc(o.pickup)}</strong></div><div class="row" style="margin-top:9px"><span class="muted">Catatan</span><strong style="font-size:10px">${esc(o.notes || '-')}</strong></div><div class="price"><span>Estimasi total</span><strong>${money(o.total)}</strong></div></div><button class="btn" onclick="approve('${o.id}')">✓ Setujui pesanan →</button><button class="btn danger" style="margin-top:9px" onclick="reject('${o.id}')">Tolak pesanan</button><p class="tiny">Status pesanan customer akan diperbarui setelah tindakan admin.</p>`) } function approve(id) { let o = orders.find(x => x.id === id); o.status = 'Disetujui'; save(); go('adminQueue'); toast('Pesanan disetujui.') } function reject(id) { let o = orders.find(x => x.id === id); o.status = 'Ditolak'; save(); go('adminQueue'); toast('Pesanan ditolak.') }
+        function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) }
+        if (user && user.role === 'admin') screen = 'adminQueue'; else if (user && user.role === 'customer') screen = 'home'; render();
+    </script>
+</body>
+
+</html>
